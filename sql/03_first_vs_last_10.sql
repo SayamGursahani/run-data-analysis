@@ -1,6 +1,7 @@
 -- Question 2b: Is my pace improving? First 10 runs vs most recent 10 runs.
 -- Excludes short runs (< 1 mile). Each run counts equally.
 -- avg_distance_mi is included because longer or shorter runs affect pace.
+-- Dates are shown as the Monday of the week (UTC), not exact days.
 WITH ordered AS (
     SELECT date(run_datetime_utc) AS run_date,
            distance_mi,
@@ -19,8 +20,8 @@ grouped AS (
 )
 SELECT run_group,
        COUNT(*) AS runs,
-       MIN(run_date) AS first_run_date,
-       MAX(run_date) AS last_run_date,
+       date(MIN(run_date), '-6 days', 'weekday 1') AS first_week_start,
+       date(MAX(run_date), '-6 days', 'weekday 1') AS last_week_start,
        ROUND(AVG(distance_mi), 2) AS avg_distance_mi,
        ROUND(AVG(pace_sec_per_mi) / 60, 2) AS avg_pace_min_per_mi,
        printf('%d:%02d',
