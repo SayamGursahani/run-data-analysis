@@ -221,3 +221,8 @@ __marimo__/
 data/
 # macOS
 .DS_Store
+
+# Tableau workbooks and recovery files
+*.twb
+*.twbx
+*.twbr
