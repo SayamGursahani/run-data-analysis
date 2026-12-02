@@ -50,7 +50,7 @@ SELECT run_number,
            ELSE 3
        END AS effort_order,
        ROUND(pace_sec_per_mi / 60, 2) AS pace_min_per_mi,
-       printf('%d:%02d',
+       printf('%d:%02d /mi',
               CAST(ROUND(pace_sec_per_mi) AS INT) / 60,
               CAST(ROUND(pace_sec_per_mi) AS INT) % 60) AS pace_mmss,
        CASE WHEN runs_in_window = 5
